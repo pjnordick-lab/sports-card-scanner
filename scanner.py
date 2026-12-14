@@ -54,7 +54,7 @@ def get_ebay_token():
         "https://api.ebay.com/identity/v1/oauth2/token",
         data={
             "grant_type": "client_credentials",
-            "scope": "https://api.ebay.com/oauth/api_scope/buy.read",
+            https://api.ebay.com/oauth/api_scope   ,
         },
         headers={
             "Authorization": f"Basic {credentials}",
