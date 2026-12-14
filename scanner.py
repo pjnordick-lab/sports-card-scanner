@@ -47,7 +47,7 @@ TRAWL_API = "https://api.trawl.dev/ebay/v1"
 def get_ebay_token():
     """Exchange client credentials for an eBay OAuth access token."""
     r = requests.post(
-        "https://api.ebay.com/identity/oauth2/token",
+        "https://api.ebay.com/identity/v1/oauth2/token",
         data={
             "grant_type": "client_credentials",
             "scope": "https://api.ebay.com/oauth/api_scope/buy.read",
