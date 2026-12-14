@@ -47,6 +47,9 @@ TRAWL_API = "https://api.trawl.dev/ebay/v1"
 
 def get_ebay_token():
     """Exchange client credentials for an eBay OAuth access token."""
+    client_id = os.environ["EBAY_CLIENT_ID"]
+    client_secret = os.environ["EBAY_CLIENT_SECRET"]
+    credentials = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
     r = requests.post(
         "https://api.ebay.com/identity/v1/oauth2/token",
         data={
@@ -54,13 +57,13 @@ def get_ebay_token():
             "scope": "https://api.ebay.com/oauth/api_scope/buy.read",
         },
         headers={
-                        "Authorization": f"Basic {base64.b64encode(f'{os.environ[\"EBAY_CLIENT_ID\"]}:{os.environ[\"EBAY_CLIENT_SECRET\"]}'.encode()).decode()}",   
+            "Authorization": f"Basic {credentials}",
             "Content-Type": "application/x-www-form-urlencoded",
         },
         timeout=15,
     )
     r.raise_for_status()
-    return r.json()["access_token"]
+    return r.json()["access_token"]   
 
 
 def fetch_active_listings(token, category_id):
