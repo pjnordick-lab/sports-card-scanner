@@ -62,8 +62,10 @@ def get_ebay_token():
         },
         timeout=15,
     )
-    r.raise_for_status()
-    return r.json()["access_token"]   
+        if r.status_code != 200:
+        print(f"TOKEN ERROR {r.status_code}: {r.text}")
+        r.raise_for_status()
+    return r.json()["access_token"]      
 
 
 def fetch_active_listings(token, category_id):
