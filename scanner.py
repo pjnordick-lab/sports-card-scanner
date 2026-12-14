@@ -35,7 +35,7 @@ DEAL_THRESHOLD = 0.80   # 80% of median = deal
 MIN_SALES = 3
 
 # How many active listings to check per category per run
-LISTINGS_PER_CATEGORY = 50
+LISTINGS_PER_CATEGORY = 200
 
 # Days of sold history to look at
 SOLD_LOOKBACK_DAYS = 30
