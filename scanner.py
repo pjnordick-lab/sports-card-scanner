@@ -6,6 +6,7 @@ and pings Discord when a deal is found.
 """
 
 import os
+import base64   
 import requests
 import statistics
 from datetime import date, timedelta
@@ -53,7 +54,7 @@ def get_ebay_token():
             "scope": "https://api.ebay.com/oauth/api_scope/buy.read",
         },
         headers={
-            "Authorization": f"Basic {requests.utils.quote(os.environ['EBAY_CLIENT_ID'] + ':' + os.environ['EBAY_CLIENT_SECRET'])}",
+                        "Authorization": f"Basic {base64.b64encode(f'{os.environ[\"EBAY_CLIENT_ID\"]}:{os.environ[\"EBAY_CLIENT_SECRET\"]}'.encode()).decode()}",   
             "Content-Type": "application/x-www-form-urlencoded",
         },
         timeout=15,
